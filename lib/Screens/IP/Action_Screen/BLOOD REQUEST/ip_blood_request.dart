@@ -367,77 +367,79 @@ class _IPInfectionRecState extends State<IPBloodRequest> {
     return CustomExpansionFrame(
       title: 'Blood Cost',
       children: [
-         DetailTableWrapper(children: [
-           DetailRow(
-             label: "Blood / Componenet",
-             customWidget: Text.rich(
-               TextSpan(
-                 children: [
-                   const TextSpan(
-                     text: "745.00",
-                     style: TextStyle(
-                       color: Color(0xFFFF0606), // 🔵 Blue
-                       fontSize: 14,
-                       fontWeight: FontWeight.w500,
-                     ),
-                   ),
-                 ],
-               ),
-             ),
-           ),
-           DetailRow(
-             label: "Cross Match",
-             customWidget: Text.rich(
-               TextSpan(
-                 children: [
-                   const TextSpan(
-                     text: "385.00",
-                     style: TextStyle(
-                       color: Color(0xFF117A7A), // 🔵 Blue
-                       fontSize: 14,
-                       fontWeight: FontWeight.w500,
-                     ),
-                   ),
-                 ],
-               ),
-             ),
-           ),
-           DetailRow(
-             label: "Irradation",
-             customWidget: Text.rich(
-               TextSpan(
-                 children: [
-                   const TextSpan(
-                     text: "0.00",
-                     style: TextStyle(
-                       color: Color(0xFF117A7A), // 🔵 Blue
-                       fontSize: 14,
-                       fontWeight: FontWeight.w500,
-                     ),
-                   ),
-                 ],
-               ),
-             ),
-           ),
-           DetailRow(
-             isLast: true,
-             label: "Total Amount",
-             customWidget: Text.rich(
-               TextSpan(
-                 children: [
-                   const TextSpan(
-                     text: "1130.0",
-                     style: TextStyle(
-                       color: Color(0xFF107500), // 🔵 Blue
-                       fontSize: 14,
-                       fontWeight: FontWeight.w500,
-                     ),
-                   ),
-                 ],
-               ),
-             ),
-           ),
-         ]),
+        DetailTableWrapper(
+          children: [
+            DetailRow(
+              label: "Blood / Componenet",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "745.00",
+                      style: TextStyle(
+                        color: Color(0xFFFF0606), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            DetailRow(
+              label: "Cross Match",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "385.00",
+                      style: TextStyle(
+                        color: Color(0xFF117A7A), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            DetailRow(
+              label: "Irradation",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "0.00",
+                      style: TextStyle(
+                        color: Color(0xFF117A7A), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            DetailRow(
+              isLast: true,
+              label: "Total Amount",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "1130.0",
+                      style: TextStyle(
+                        color: Color(0xFF107500), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
       ],
     );
@@ -448,77 +450,77 @@ class _IPInfectionRecState extends State<IPBloodRequest> {
       title: 'Total Cost',
       children: [
         DetailTableWrapper(
-           children: [
-             DetailRow(
-               label: "Balance Amount",
-               customWidget: Text.rich(
-                 TextSpan(
-                   children: [
-                     const TextSpan(
-                       text: "5075.00",
-                       style: TextStyle(
-                         color: Color(0xFFFF0606), // 🔵 Blue
-                         fontSize: 14,
-                         fontWeight: FontWeight.w500,
-                       ),
-                     ),
-                   ],
-                 ),
-               ),
-             ),
-             DetailRow(
-               label: "Blocked Amount",
-               customWidget: Text.rich(
-                 TextSpan(
-                   children: [
-                     const TextSpan(
-                       text: "0.00",
-                       style: TextStyle(
-                         color: Color(0xFF117A7A), // 🔵 Blue
-                         fontSize: 14,
-                         fontWeight: FontWeight.w500,
-                       ),
-                     ),
-                   ],
-                 ),
-               ),
-             ),
-             DetailRow(
-               label: "Current Order Amount",
-               customWidget: Text.rich(
-                 TextSpan(
-                   children: [
-                     const TextSpan(
-                       text: "1130.00",
-                       style: TextStyle(
-                         color: Color(0xFF117A7A), // 🔵 Blue
-                         fontSize: 14,
-                         fontWeight: FontWeight.w500,
-                       ),
-                     ),
-                   ],
-                 ),
-               ),
-             ),
-             DetailRow(
-               isLast: true,
-               label: "Pending Amount",
-               customWidget: Text.rich(
-                 TextSpan(
-                   children: [
-                     const TextSpan(
-                       text: "0.0",
-                       style: TextStyle(
-                         color: Color(0xFF107500), // 🔵 Blue
-                         fontSize: 14,
-                         fontWeight: FontWeight.w500,
-                       ),
-                     ),
-                   ],
-                 ),
-               ),
-             ),
-           ],
+          children: [
+            DetailRow(
+              label: "Balance Amount",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "5075.00",
+                      style: TextStyle(
+                        color: Color(0xFFFF0606), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            DetailRow(
+              label: "Blocked Amount",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "0.00",
+                      style: TextStyle(
+                        color: Color(0xFF117A7A), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            DetailRow(
+              label: "Current Order Amount",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "1130.00",
+                      style: TextStyle(
+                        color: Color(0xFF117A7A), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            DetailRow(
+              isLast: true,
+              label: "Pending Amount",
+              customWidget: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: "0.0",
+                      style: TextStyle(
+                        color: Color(0xFF107500), // 🔵 Blue
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 16),
       ],
@@ -752,8 +754,6 @@ class _IPInfectionRecState extends State<IPBloodRequest> {
       },
     );
   }
-
-
 
   void _openShowDialog() {
     showModalBottomSheet(
@@ -1007,7 +1007,11 @@ class _BloodRequestModalState extends State<BloodRequestModal> {
                     // Remarks (TextArea with Group 3 icon)
                     _buildLabel("Remarks"),
                     const SizedBox(height: 8),
-                     SharedComponents.buildTextField(hintText:'Remarks' ,controller: _remarksCtrl,maxLines: 5),
+                    SharedComponents.buildTextField(
+                      hintText: 'Remarks',
+                      controller: _remarksCtrl,
+                      maxLines: 5,
+                    ),
                     const SizedBox(height: 16),
 
                     // --- DIAGNOSIS DETAILS SECTION (Matching Diagnosis Details.png) ---
@@ -1040,12 +1044,20 @@ class _BloodRequestModalState extends State<BloodRequestModal> {
                                   _buildLabel("Provisional Diagnosis"),
                                   const SizedBox(height: 8),
 
-                                  SharedComponents.buildTextField(hintText:'Provisional Diagnosis' ,controller: _provisionalDiagnosisCtrl,maxLines: 5),
+                                  SharedComponents.buildTextField(
+                                    hintText: 'Provisional Diagnosis',
+                                    controller: _provisionalDiagnosisCtrl,
+                                    maxLines: 5,
+                                  ),
                                   const SizedBox(height: 16),
                                   _buildLabel("Final Diagnosis"),
                                   const SizedBox(height: 8),
 
-                                  SharedComponents.buildTextField(hintText:'Final Diagnosis' ,controller: _finalDiagnosisCtrl,maxLines: 5),
+                                  SharedComponents.buildTextField(
+                                    hintText: 'Final Diagnosis',
+                                    controller: _finalDiagnosisCtrl,
+                                    maxLines: 5,
+                                  ),
                                 ],
                               ),
                             ),
@@ -1195,6 +1207,4 @@ class _BloodRequestModalState extends State<BloodRequestModal> {
       ),
     );
   }
-
-
 }

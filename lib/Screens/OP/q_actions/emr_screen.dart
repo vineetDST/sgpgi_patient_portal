@@ -39,12 +39,43 @@ class EmrScreen extends StatefulWidget {
 }
 
 class _EmrScreenState extends State<EmrScreen> {
+  final ExpansibleController _clinicalDetailsController =
+      ExpansibleController();
+
+  final ExpansibleController _medicationController = ExpansibleController();
+
+  final ExpansibleController _immunizationController = ExpansibleController();
+
+  final ExpansibleController _familyController = ExpansibleController();
+
+  final ExpansibleController _allergyController = ExpansibleController();
+
+  void _closeOtherClinicalTiles(ExpansibleController currentController) {
+    if (currentController != _clinicalDetailsController) {
+      _clinicalDetailsController.collapse();
+    }
+
+    if (currentController != _medicationController) {
+      _medicationController.collapse();
+    }
+
+    if (currentController != _immunizationController) {
+      _immunizationController.collapse();
+    }
+
+    if (currentController != _familyController) {
+      _familyController.collapse();
+    }
+
+    if (currentController != _allergyController) {
+      _allergyController.collapse();
+    }
+  }
+
   int _activeTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
-
-
     Widget content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -58,7 +89,11 @@ class _EmrScreenState extends State<EmrScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            EmrListButton(patientName: widget.patientName, crn: widget.crn,mode: widget.mode,)
+            EmrListButton(
+              patientName: widget.patientName,
+              crn: widget.crn,
+              mode: widget.mode,
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -254,7 +289,55 @@ class _EmrScreenState extends State<EmrScreen> {
     );
   }
 
+  // Widget _buildHistoryTile(String title, Widget tableContent) {
+  //   return Container(
+  //     decoration: BoxDecoration(
+  //       color: Colors.white,
+  //       borderRadius: BorderRadius.circular(8),
+  //       border: Border.all(color: Colors.grey.shade300),
+  //     ),
+  //     child: Theme(
+  //       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+  //       child: ExpansionTile(
+  //         title: Text(
+  //           title,
+  //           style: const TextStyle(
+  //             fontSize: 14,
+  //             fontWeight: FontWeight.w600,
+  //             color: Colors.black87,
+  //           ),
+  //         ),
+  //         children: [
+  //           Padding(
+  //             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+  //             child: tableContent,
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
   Widget _buildHistoryTile(String title, Widget tableContent) {
+    final ExpansibleController controller;
+
+    switch (title) {
+      case "Medication History":
+        controller = _medicationController;
+        break;
+      case "Immunization History":
+        controller = _immunizationController;
+        break;
+      case "Family History":
+        controller = _familyController;
+        break;
+      case "Allergy History":
+        controller = _allergyController;
+        break;
+      default:
+        controller = ExpansibleController();
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -264,6 +347,12 @@ class _EmrScreenState extends State<EmrScreen> {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          controller: controller,
+          onExpansionChanged: (isExpanded) {
+            if (isExpanded) {
+              _closeOtherClinicalTiles(controller);
+            }
+          },
           title: Text(
             title,
             style: const TextStyle(
@@ -294,7 +383,13 @@ class _EmrScreenState extends State<EmrScreen> {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          controller: _clinicalDetailsController,
           initiallyExpanded: true,
+          onExpansionChanged: (isExpanded) {
+            if (isExpanded) {
+              _closeOtherClinicalTiles(_clinicalDetailsController);
+            }
+          },
           title: const Text(
             "Clinical History",
             style: TextStyle(
@@ -368,146 +463,83 @@ class _EmrScreenState extends State<EmrScreen> {
   // ==========================================
   // SYNCHRONIZED SCROLLING TABLES
   // ==========================================
-    Widget _buildMedicationHistoryTable() {
-      return ScrollableDataTable(
-        tableLabels: [
-          TableLabel(text: 'Medication'),
-          TableLabel(text: 'Dosages'),
-          TableLabel(text: 'Frequency'),
-          TableLabel(text: 'Status'),
-          TableLabel(text: 'Duration'),
-          TableLabel(text: 'Remarks'),
-        ],
-        rowValues: [
-          [
-            const TableText('Diabetics'),
-            const TableText('Diabetics'),
-          ],
-          [
-            const TableText('500 mg'),
-            const TableText('500 mg'),
-          ],
-          [
-            const TableText('Daily'),
-            const TableText('Daily'),
-          ],
-          [
-      const TableStatusPill('Active'),
-      const TableStatusPill('Active'),
-    ],
-          [
-            const TableText('1 Week'),
-            const TableText('1 Week'),
-          ],
-          [
-            const TableText('-'),
-            const TableText('-'),
-          ],
-        ],
-      );
-    }
+  Widget _buildMedicationHistoryTable() {
+    return ScrollableDataTable(
+      tableLabels: [
+        TableLabel(text: 'Medication'),
+        TableLabel(text: 'Dosages'),
+        TableLabel(text: 'Frequency'),
+        TableLabel(text: 'Status'),
+        TableLabel(text: 'Duration'),
+        TableLabel(text: 'Remarks'),
+      ],
+      rowValues: [
+        [const TableText('Diabetics'), const TableText('Diabetics')],
+        [const TableText('500 mg'), const TableText('500 mg')],
+        [const TableText('Daily'), const TableText('Daily')],
+        [const TableStatusPill('Active'), const TableStatusPill('Active')],
+        [const TableText('1 Week'), const TableText('1 Week')],
+        [const TableText('-'), const TableText('-')],
+      ],
+    );
+  }
 
-    Widget _buildImmunizationHistoryTable() {
-      return ScrollableDataTable(
-        tableLabels: [
-          TableLabel(text: 'Immunization'),
-          TableLabel(text: 'Status'),
-          TableLabel(text: 'Age at Immunization(Yrs)'),
-          TableLabel(text: 'Duration(Yrs)'),
-        ],
-        rowValues: [
-          [
-            const TableText('Heptatitis A'),
-            const TableText('Heptatitis B'),
-          ],
-          [
-      const TableStatusPill('Given'),
-      const TableStatusPill('Given'),
-    ],
-          [
-            const TableText('62'),
-            const TableText('62'),
-          ],
-          [
-            const TableText('1 Year'),
-            const TableText('1 Year'),
-          ],
-        ],
-      );
-    }
+  Widget _buildImmunizationHistoryTable() {
+    return ScrollableDataTable(
+      tableLabels: [
+        TableLabel(text: 'Immunization'),
+        TableLabel(text: 'Status'),
+        TableLabel(text: 'Age at Immunization(Yrs)'),
+        TableLabel(text: 'Duration(Yrs)'),
+      ],
+      rowValues: [
+        [const TableText('Heptatitis A'), const TableText('Heptatitis B')],
+        [const TableStatusPill('Given'), const TableStatusPill('Given')],
+        [const TableText('62'), const TableText('62')],
+        [const TableText('1 Year'), const TableText('1 Year')],
+      ],
+    );
+  }
 
-    Widget _buildFamilyHistoryTable() {
-      return ScrollableDataTable(
-        tableLabels: [
-          TableLabel(text: 'Relationship'),
-          TableLabel(text: 'Survival Status'),
-          TableLabel(text: 'Age(Yrs)'),
-          TableLabel(text: 'Illness'),
-          TableLabel(text: 'Duration(Yrs)'),
-          TableLabel(text: 'Age at Death(Yrs)'),
-          TableLabel(text: 'Cause of Death'),
-        ],
-        rowValues: [
-          [
-            const TableText('Father'),
-            const TableText('Mother'),
-          ],
-          [
-            const TableStatusPill('Alive'),
-            const TableStatusPill('Alive'),
-          ],
-          [
-            const TableText('62'),
-            const TableText('62'),
-          ],
-          [
-            const TableText('Cancer'),
-            const TableText('Cancer'),
-          ],
-          [
-            const TableText('1 Year'),
-            const TableText('1 Year'),
-          ],
-          [
-            const TableText('-'),
-            const TableText('-'),
-          ],
-          [
-            const TableText('-'),
-            const TableText('-'),
-          ],
-        ],
-      );
-    }
+  Widget _buildFamilyHistoryTable() {
+    return ScrollableDataTable(
+      tableLabels: [
+        TableLabel(text: 'Relationship'),
+        TableLabel(text: 'Survival Status'),
+        TableLabel(text: 'Age(Yrs)'),
+        TableLabel(text: 'Illness'),
+        TableLabel(text: 'Duration(Yrs)'),
+        TableLabel(text: 'Age at Death(Yrs)'),
+        TableLabel(text: 'Cause of Death'),
+      ],
+      rowValues: [
+        [const TableText('Father'), const TableText('Mother')],
+        [const TableStatusPill('Alive'), const TableStatusPill('Alive')],
+        [const TableText('62'), const TableText('62')],
+        [const TableText('Cancer'), const TableText('Cancer')],
+        [const TableText('1 Year'), const TableText('1 Year')],
+        [const TableText('-'), const TableText('-')],
+        [const TableText('-'), const TableText('-')],
+      ],
+    );
+  }
 
-    Widget _buildAllergyHistoryTable() {
-      return ScrollableDataTable(
-        tableLabels: [
-          TableLabel(text: 'Visit No'),
-          TableLabel(text: 'Allergy Category'),
-          TableLabel(text: 'Allergic To'),
-          TableLabel(text: 'Status'),
-        ],
-        rowValues: [
-          [
-            const TableText('OP-003'),
-            const TableText('OP-003'),
-          ],
-          [
-            const TableText('Drug'),
-            const TableText('Food'),
-          ],
-          [
-            const TableText('PROPANOL OL'),
-            const TableText('Gluten'),
-          ],
-          [
-            const TableStatusPill('Active'),
-            const TableStatusPill('Active'),
-          ],
-        ],
-      );
-    }
+  Widget _buildAllergyHistoryTable() {
+    return ScrollableDataTable(
+      tableLabels: [
+        TableLabel(text: 'Visit No'),
+        TableLabel(text: 'Allergy Category'),
+        TableLabel(text: 'Allergic To'),
+        TableLabel(text: 'Status'),
+      ],
+      rowValues: [
+        [const TableText('OP-003'), const TableText('OP-003')],
+        [const TableText('Drug'), const TableText('Food')],
+        [const TableText('PROPANOL OL'), const TableText('Gluten')],
+        [const TableStatusPill('Active'), const TableStatusPill('Active')],
+      ],
+    );
+  }
   // Widget _buildMedicationHistoryTable() {
   //   return Container(
   //     decoration: BoxDecoration(

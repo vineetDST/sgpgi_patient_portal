@@ -11,6 +11,7 @@ import 'package:qc_hospital/Core/Utils/Sub_Screen/OP/op_action.dart';
 import 'package:qc_hospital/Core/Utils/Sub_Screen/IP/ip_action_button.dart';
 import 'package:qc_hospital/Core/Utils/custom_calendar_dialog.dart';
 import 'package:qc_hospital/Core/Utils/Datepicker/app_date_picker.dart';
+import 'package:qc_hospital/Core/Utils/Dropdown/functional_dropdown.dart';
 
 import 'package:qc_hospital/Core/Utils/Table/scrollable_table.dart';
 import 'package:qc_hospital/Core/Utils/Table/table_text.dart';
@@ -38,8 +39,10 @@ class EmrPrevVitalSignsScreen extends StatefulWidget {
 
 class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
   int _bottomNavIndex = 1;
+  String? prevGeneralVital = "All";
+
   int _currentTabIndex = 0; // 0: Previous Vital Sign, 1: Vital Sign Chart
-    final fromController = TextEditingController();
+  final fromController = TextEditingController();
   final toController = TextEditingController();
 
   DateTime fromDate = DateTime(2025, 10, 8);
@@ -59,7 +62,6 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
     toController.text = formatDate(toDate);
   }
 
-
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -77,7 +79,11 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            EmrListButton(patientName: widget.patientName, crn: widget.crn,mode: widget.mode,)
+            EmrListButton(
+              patientName: widget.patientName,
+              crn: widget.crn,
+              mode: widget.mode,
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -178,65 +184,40 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
       children: [
         SharedComponents.buildFormLabel("Group Name"),
         const SizedBox(height: 8),
-        SharedComponents.buildDropdown(hintText: "All"),
+        FunctionalDropdown(
+          value: prevGeneralVital,
+          hint: "--Select--",
+          items: ["--Select--", "Option 1", "Option 2", "Option 3"],
+          onChanged: (val) => setState(() => prevGeneralVital = val),
+        ),
         const SizedBox(height: 16),
         ScrollableDataTable(
-            tableLabels: [
-              TableLabel(text: 'Date → Time'),
-              TableLabel(text: 'HEIGHT'),
-              TableLabel(text: 'WEIGHT'),
-              TableLabel(text: 'SYSTOLIC BP'),
-              TableLabel(text: 'DIASTOLIC BP'),
-              TableLabel(text: 'TEMP'),
-              TableLabel(text: 'SPO2'),
-              TableLabel(text: 'HEART RATE'),
-              TableLabel(text: 'BMI'),
+          tableLabels: [
+            TableLabel(text: 'Date → Time'),
+            TableLabel(text: 'HEIGHT'),
+            TableLabel(text: 'WEIGHT'),
+            TableLabel(text: 'SYSTOLIC BP'),
+            TableLabel(text: 'DIASTOLIC BP'),
+            TableLabel(text: 'TEMP'),
+            TableLabel(text: 'SPO2'),
+            TableLabel(text: 'HEART RATE'),
+            TableLabel(text: 'BMI'),
+          ],
+          rowValues: [
+            [
+              const TableDateTime(date: '08-10-2025', time: '17:20'),
+              const TableDateTime(date: '09-10-2025', time: '10:00'),
             ],
-            rowValues: [
-              [
-                const TableDateTime(
-                  date: '08-10-2025',
-                  time: '17:20',
-                ),
-                const TableDateTime(
-                  date: '09-10-2025',
-                  time: '10:00',
-                ),
-              ],
-              [
-                const TableText(''),
-                const TableText(''),
-              ],
-              [
-                const TableText(''),
-                const TableText(''),
-              ],
-              [
-                const TableText('90'),
-                const TableText('95'),
-              ],
-              [
-                const TableText('70'),
-                const TableText('75'),
-              ],
-              [
-                const TableText('98'),
-                const TableText('98.5'),
-              ],
-              [
-                const TableText(''),
-                const TableText(''),
-              ],
-              [
-                const TableText(''),
-                const TableText(''),
-              ],
-              [
-                const TableText('14'),
-                const TableText('14.5'),
-              ],
-            ],
-          ),
+            [const TableText(''), const TableText('')],
+            [const TableText(''), const TableText('')],
+            [const TableText('90'), const TableText('95')],
+            [const TableText('70'), const TableText('75')],
+            [const TableText('98'), const TableText('98.5')],
+            [const TableText(''), const TableText('')],
+            [const TableText(''), const TableText('')],
+            [const TableText('14'), const TableText('14.5')],
+          ],
+        ),
         // Container(
         //   decoration: BoxDecoration(
         //     color: Colors.white,
@@ -420,8 +401,7 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
                   AppDateField(
                     controller: fromController,
                     onTap: () async {
-                      DateTime? pickedDate =
-                      await CustomCalendarDialog.show(
+                      DateTime? pickedDate = await CustomCalendarDialog.show(
                         context,
                         initialDate: fromDate,
                       );
@@ -433,7 +413,6 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
                       }
                       ;
                     },
-
                   ),
                 ],
               ),
@@ -445,11 +424,10 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
                 children: [
                   SharedComponents.buildFormLabel("To Date"),
                   const SizedBox(height: 8),
-                   AppDateField(
+                  AppDateField(
                     controller: toController,
                     onTap: () async {
-                      DateTime? pickedDate =
-                      await CustomCalendarDialog.show(
+                      DateTime? pickedDate = await CustomCalendarDialog.show(
                         context,
                         initialDate: toDate,
                       );
@@ -461,7 +439,6 @@ class _EmrPrevVitalSignsScreenState extends State<EmrPrevVitalSignsScreen> {
                       }
                       ;
                     },
-
                   ),
                   // _buildDatePickerField("18-10-25"),
                 ],

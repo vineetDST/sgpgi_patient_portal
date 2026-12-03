@@ -570,7 +570,7 @@ class _OpConsultationState extends State<OnlinePayment> {
                                 value:
                                     paymentModes[payment.transactionForm] ??
                                     'CC(Credit Card)',
-                                items: const [
+                                items: [
                                   'CC(Credit Card)',
                                   'DC(Debit Card)',
                                   'Cash',

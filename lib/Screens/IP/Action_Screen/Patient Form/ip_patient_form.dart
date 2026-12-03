@@ -507,7 +507,11 @@ class _BloodRequestModalState extends State<BloodRequestModal> {
                     _buildLabel("Remarks"),
                     const SizedBox(height: 8),
 
-                    SharedComponents.buildTextField(hintText:'Remarks' ,controller: _remarksCtrl,maxLines: 5),
+                    SharedComponents.buildTextField(
+                      hintText: 'Remarks',
+                      controller: _remarksCtrl,
+                      maxLines: 5,
+                    ),
                     const SizedBox(height: 16),
 
                     // --- DIAGNOSIS DETAILS SECTION (Matching Diagnosis Details.png) ---
@@ -540,12 +544,20 @@ class _BloodRequestModalState extends State<BloodRequestModal> {
                                   _buildLabel("Provisional Diagnosis"),
                                   const SizedBox(height: 8),
 
-                                  SharedComponents.buildTextField(hintText:'Provisional Diagnosis' ,controller: _provisionalDiagnosisCtrl,maxLines: 5),
+                                  SharedComponents.buildTextField(
+                                    hintText: 'Provisional Diagnosis',
+                                    controller: _provisionalDiagnosisCtrl,
+                                    maxLines: 5,
+                                  ),
                                   const SizedBox(height: 16),
                                   _buildLabel("Final Diagnosis"),
                                   const SizedBox(height: 8),
 
-                                  SharedComponents.buildTextField(hintText:'Final Diagnosis' ,controller: _finalDiagnosisCtrl,maxLines: 5),
+                                  SharedComponents.buildTextField(
+                                    hintText: 'Final Diagnosis',
+                                    controller: _finalDiagnosisCtrl,
+                                    maxLines: 5,
+                                  ),
                                 ],
                               ),
                             ),
@@ -695,6 +707,4 @@ class _BloodRequestModalState extends State<BloodRequestModal> {
       ),
     );
   }
-
-
 }
