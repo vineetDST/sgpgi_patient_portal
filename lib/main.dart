@@ -59,8 +59,8 @@ class MyApp extends StatelessWidget {
           // data: mediaQuery.copyWith(textScaler: const TextScaler.linear(1.06)),\
           data: mediaQuery.copyWith(
             textScaler: mediaQuery.textScaler.clamp(
-              minScaleFactor: 0.85,
-              maxScaleFactor: 1.06,
+              minScaleFactor: 0.95,
+              maxScaleFactor: 1.0,
             ),
           ),
           child: child!,

@@ -74,6 +74,14 @@ class _EmrScreenState extends State<EmrScreen> {
 
   int _activeTabIndex = 0;
 
+  final _chfcmpntsCtrl = TextEditingController();
+  final _hopiCtrl = TextEditingController();
+  final _shCtrl = TextEditingController();
+  final _phCtrl = TextEditingController();
+  final _cnotesCtrl = TextEditingController();
+  final _pdCtrl = TextEditingController();
+  final _fdCtrl = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     Widget content = Column(
@@ -198,27 +206,39 @@ class _EmrScreenState extends State<EmrScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SharedComponents.buildFormLabel("Clinical Notes"),
-        const SizedBox(height: 8),
-        _buildGreyTextArea("Process", 100),
-        const SizedBox(height: 16),
-
-        SharedComponents.buildFormLabel("Provisional Diagnosis"),
-        const SizedBox(height: 8),
-        _buildGreyTextArea(
+        _buildTextArea("Clinical Notes", _cnotesCtrl, "Process"),
+        _buildTextArea(
+          "Provisional Diagnosis",
+          _pdCtrl,
           "K90-K93:K90-K93: Other diseases of the digestive System",
-          100,
         ),
-        const SizedBox(height: 16),
-
-        SharedComponents.buildFormLabel("Final Diagnosis"),
-        const SizedBox(height: 8),
-        _buildGreyTextArea(
+        _buildTextArea(
+          "Final Diagnosis",
+          _fdCtrl,
           "K90-K93:K90-K93: Other diseases of the digestive System",
-          100,
+          isLast: true,
         ),
-        const SizedBox(height: 16),
 
+        // SharedComponents.buildFormLabel("Clinical Notes"),
+        // const SizedBox(height: 8),
+        // _buildGreyTextArea("Process", 100),
+        // const SizedBox(height: 16),
+
+        // SharedComponents.buildFormLabel("Provisional Diagnosis"),
+        // const SizedBox(height: 8),
+        // _buildGreyTextArea(
+        //   "K90-K93:K90-K93: Other diseases of the digestive System",
+        //   100,
+        // ),
+        // const SizedBox(height: 16),
+
+        // SharedComponents.buildFormLabel("Final Diagnosis"),
+        // const SizedBox(height: 8),
+        // _buildGreyTextArea(
+        //   "K90-K93:K90-K93: Other diseases of the digestive System",
+        //   100,
+        // ),
+        const SizedBox(height: 16),
         Align(
           alignment: Alignment.centerRight,
           child: Text(
@@ -262,6 +282,30 @@ class _EmrScreenState extends State<EmrScreen> {
             color: Colors.grey.shade400,
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _buildTextArea(
+    String label,
+    TextEditingController ctrl,
+    String hintText, {
+    bool isLast = false,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SharedComponents.buildFormLabel(label, highlight: true),
+
+        const SizedBox(height: 8),
+        SharedComponents.buildTextField(
+          controller: ctrl,
+          hintText: hintText,
+          maxLines: 5,
+          readOnly: true,
+          // textStyle: TextStyle(color: Colors.black54, fontSize: 14),
+        ),
+        if (!isLast) const SizedBox(height: 24),
       ],
     );
   }
@@ -384,6 +428,7 @@ class _EmrScreenState extends State<EmrScreen> {
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           controller: _clinicalDetailsController,
+          childrenPadding: const EdgeInsets.fromLTRB(6, 0, 6, 16),
           initiallyExpanded: true,
           onExpansionChanged: (isExpanded) {
             if (isExpanded) {
@@ -404,53 +449,65 @@ class _EmrScreenState extends State<EmrScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  _buildTextArea(
                     "Chief Complaints",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _buildGreyTextArea(
+                    _chfcmpntsCtrl,
                     "The 10 yrs old Male has a complaint of Ulcer foot from 2 days",
-                    100,
                   ),
-                  const SizedBox(height: 16),
-                  const Text(
+                  _buildTextArea(
                     "History of Present Illness",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black87,
-                    ),
+                    _hopiCtrl,
+                    "Ulcer foot from 2 days",
                   ),
-                  const SizedBox(height: 8),
-                  _buildGreyTextArea("Ulcer foot from 2 days", 100),
-                  const SizedBox(height: 16),
-                  const Text(
-                    "Social History",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _buildGreyTextArea("Null", 100),
-                  const SizedBox(height: 16),
-                  const Text(
-                    "Past History",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _buildGreyTextArea("Null", 100),
-                  const SizedBox(height: 8),
+                  _buildTextArea("Social History", _shCtrl, "Null"),
+                  _buildTextArea("Past History", _phCtrl, "Null", isLast: true),
+                  // const Text(
+                  //   "Chief Complaints",
+                  //   style: TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w500,
+                  //     color: Colors.black87,
+                  //   ),
+                  // ),
+                  // const SizedBox(height: 8),
+                  // _buildGreyTextArea(
+                  //   "The 10 yrs old Male has a complaint of Ulcer foot from 2 days",
+                  //   100,
+                  // ),
+                  // const SizedBox(height: 16),
+                  // const Text(
+                  //   "History of Present Illness",
+                  //   style: TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w500,
+                  //     color: Colors.black87,
+                  //   ),
+                  // ),
+                  // const SizedBox(height: 8),
+                  // _buildGreyTextArea("Ulcer foot from 2 days", 100),
+                  // const SizedBox(height: 16),
+                  // const Text(
+                  //   "Social History",
+                  //   style: TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w500,
+                  //     color: Colors.black87,
+                  //   ),
+                  // ),
+                  // const SizedBox(height: 8),
+                  // _buildGreyTextArea("Null", 100),
+                  // const SizedBox(height: 16),
+                  // const Text(
+                  //   "Past History",
+                  //   style: TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w500,
+                  //     color: Colors.black87,
+                  //   ),
+                  // ),
+                  // const SizedBox(height: 8),
+                  // _buildGreyTextArea("Null", 100),
+                  // const SizedBox(height: 8),
                 ],
               ),
             ),

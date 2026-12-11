@@ -489,7 +489,7 @@ class _EmrInvestigationScreenState extends State<EmrInvestigationScreen> {
           "MRI Head",
           "MRI",
           "ORDER202500068",
-          "",
+          "08-10-2025",
           "Accepted",
           "08-10-2025",
           "MR227334",

@@ -2110,8 +2110,6 @@ class _NervousSystemScreenState extends State<NervousSystemScreen> {
             hintText: "Other",
             maxLines: 5,
             readOnly: true,
-
-            // height: 130,
           ),
         ],
       ),

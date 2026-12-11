@@ -350,7 +350,11 @@ class SharedComponents {
   }
 
   // --- FORM HELPERS ---
-  static Widget buildFormLabel(String text, {bool isRequired = false ,bool highlight = false}) {
+  static Widget buildFormLabel(
+    String text, {
+    bool isRequired = false,
+    bool highlight = false,
+  }) {
     return Align(
       alignment: Alignment.centerLeft,
       child: RichText(
@@ -387,83 +391,92 @@ class SharedComponents {
     bool isDense = false,
     bool obscureText = false,
 
+    // TextStyle? textStyle,
     List<TextInputFormatter>? inputFormatters,
   }) {
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        color: enabled ? Colors.white : Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Stack(
-        children: [
-          TextField(
-            controller: controller,
-            maxLines: maxLines,
-            keyboardType: keyboardType,
-            obscureText: obscureText,
-            inputFormatters: inputFormatters,
-            onChanged: (text) {
-              // Agar maxLines set hai aur text ki lines maxLines se zyada ho rahi hain
-              if (maxLines != 1 && '\n'.allMatches(text).length >= maxLines) {
-                // Nayi line allow nahi karega aur purane text par fix rakhega
-                if (controller != null) {
-                  // Last typed character ko hata dega agar wo limit cross kare
-                  controller.text = text.substring(0, text.length - 1);
-                  // Cursor ko aakhiri position par banaye rakhega
-                  controller.selection = TextSelection.fromPosition(
-                    TextPosition(offset: controller.text.length),
-                  );
+    return SizedBox(
+      height: height ?? (maxLines >= 5 ? 130 : null),
+      child: Container(
+        decoration: BoxDecoration(
+          // color: enabled ? Colors.white : Colors.grey.shade100,
+          color: readOnly
+              ? const Color(0xFFF8F9FA)
+              : enabled
+              ? Colors.white
+              : Colors.grey.shade100,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey.shade300),
+        ),
+        child: Stack(
+          children: [
+            TextField(
+              controller: controller,
+              maxLines: maxLines,
+              keyboardType: keyboardType,
+              obscureText: obscureText,
+              // style: textStyle,
+              inputFormatters: inputFormatters,
+              onChanged: (text) {
+                // Agar maxLines set hai aur text ki lines maxLines se zyada ho rahi hain
+                if (maxLines != 1 && '\n'.allMatches(text).length >= maxLines) {
+                  // Nayi line allow nahi karega aur purane text par fix rakhega
+                  if (controller != null) {
+                    // Last typed character ko hata dega agar wo limit cross kare
+                    controller.text = text.substring(0, text.length - 1);
+                    // Cursor ko aakhiri position par banaye rakhega
+                    controller.selection = TextSelection.fromPosition(
+                      TextPosition(offset: controller.text.length),
+                    );
+                  }
+                } else {
+                  // Agar sab theek hai toh aapka normal onChanged chalega
+                  if (onChanged != null) onChanged(text);
                 }
-              } else {
-                // Agar sab theek hai toh aapka normal onChanged chalega
-                if (onChanged != null) onChanged(text);
-              }
-            },
-            readOnly: readOnly,
-            enabled: enabled,
-            selectionControls: NoCursorHandleControls(),
+              },
+              readOnly: readOnly,
+              enabled: enabled,
+              selectionControls: NoCursorHandleControls(),
 
-            contextMenuBuilder: (_, __) => const SizedBox.shrink(),
-            decoration: InputDecoration(
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              filled: readOnly,
-              fillColor: const Color(0xFFF8F9FA),
-              hintText: hintText,
-              hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-              suffixIcon: suffix,
-              isDense: isDense,
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: isDense ? 10 : 12,
+              contextMenuBuilder: (_, __) => const SizedBox.shrink(),
+              decoration: InputDecoration(
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide.none,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide.none,
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide.none,
+                ),
+                filled: readOnly,
+                fillColor: const Color(0xFFF8F9FA),
+                hintText: hintText,
+                hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+                suffixIcon: suffix,
+                isDense: isDense,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: isDense ? 10 : 12,
+                ),
               ),
             ),
-          ),
-          maxLines >= 5
-              ? Positioned(
-                  bottom: 12,
-                  right: 12,
-                  child: Image.asset(
-                    'assets/txtarea.png',
-                    width: 14,
-                    height: 14,
-                    color: Colors.grey.shade400,
-                  ),
-                )
-              : const SizedBox.shrink(),
-        ],
+            maxLines >= 5
+                ? Positioned(
+                    bottom: 12,
+                    right: 12,
+                    child: Image.asset(
+                      'assets/txtarea.png',
+                      width: 14,
+                      height: 14,
+                      color: Colors.grey.shade400,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ],
+        ),
       ),
     );
   }

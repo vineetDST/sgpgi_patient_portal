@@ -117,6 +117,7 @@
 // }
 
 import 'package:flutter/material.dart';
+import 'dropdown_search_screen.dart';
 
 import 'package:flutter/rendering.dart';
 
@@ -507,7 +508,7 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
   Future<void> _openSearchScreen() async {
     final selectedValue = await Navigator.of(context).push<String>(
       MaterialPageRoute(
-        builder: (context) => _DropdownSearchScreen(
+        builder: (context) => DropdownSearchScreen(
           items: widget.items,
           fontSize: _fontSize,
           size: widget.size!,
