@@ -632,7 +632,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'Skip Examination',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -640,7 +641,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'Vision',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -648,7 +650,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'ENT/Oral Cravity',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -656,7 +659,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'Breats',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -664,7 +668,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'Axilla',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -672,7 +677,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'Thyroid',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -680,7 +686,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               label: 'Spin',
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),
@@ -689,7 +696,8 @@ class _EmrExaminationScreenState extends State<EmrExaminationScreen> {
               isLast: true,
               customWidget: SharedComponents.buildTextField(
                 controller: TextEditingController(text: 'No'),
-                isDense: true,
+                // isDense: true,
+                height: 42,
                 readOnly: true,
               ),
             ),

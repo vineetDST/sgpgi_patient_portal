@@ -2837,7 +2837,7 @@ class _CirculatorySystemScreenState extends State<CirculatorySystemScreen> {
   Widget _buildCirculatoryMatrixTable() {
     Widget buildHeaderCell(String text) {
       return Container(
-        height: 70,
+        // height: 70,
         alignment: Alignment.centerLeft,
         child: Text(
           text,
@@ -2848,7 +2848,7 @@ class _CirculatorySystemScreenState extends State<CirculatorySystemScreen> {
 
     Widget buildRadioCell(String? value, Function(String?) onChanged) {
       return Container(
-        height: 70,
+        // height: 70,
         alignment: Alignment.centerLeft,
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -2877,10 +2877,10 @@ class _CirculatorySystemScreenState extends State<CirculatorySystemScreen> {
 
     Widget buildCommentCell(TextEditingController controller) {
       return Container(
-        height: 70,
+        // height: 70,
         alignment: Alignment.centerLeft,
         child: Container(
-          height: 40,
+          height: 42,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(6),
             border: Border.all(color: Colors.grey.shade300),
@@ -2911,7 +2911,7 @@ class _CirculatorySystemScreenState extends State<CirculatorySystemScreen> {
     return ScrollableDataTable(
       leftColumnWidth: 150.0,
       dataColumnWidth: 180.0,
-      rowHeight: 70.0,
+      // rowHeight: 70.0,
       tableLabels: [
         TableLabel(text: "Murmer"),
         TableLabel(text: "Systolic ESM PSM\nGd I-IV"),

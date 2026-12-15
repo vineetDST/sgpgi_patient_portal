@@ -63,154 +63,169 @@ class _LoginScreenState extends State<LoginScreen> {
 
           // 3. Main Content (Scrollable)
           SafeArea(
-            child: SingleChildScrollView(
-              // अगर कीबोर्ड खुलता है, तो स्क्रीन ऊपर-नीचे हो सकती है
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                // Stack के अंदर Column को पूरी हाइट लेने के लिए
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(height: height * 0.09),
-                  Container(
-                    child: Image.asset(
-                      "assets/Onboarding_logo_4.png",
-                      height: height * 0.22,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
                     ),
-                  ),
-                  Container(
-                    child: Column(
-                      children: [
-                        Text(
-                          "Login",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Color(0xFFFFFFFF),
-                            fontSize: height * 0.032,
-                            fontWeight: FontWeight.w600,
-                            fontFamily: "Poppins",
-                          ),
-                        ),
-                        SizedBox(height: 10),
-
-                        Text(
-                          "Hospital Information System",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Color(0xFFFFFFFF),
-                            fontSize: height * 0.022,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 5),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Text(
-                            "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Color(0xB2FFFFFF),
-                              fontSize: height * 0.016,
-                              fontWeight: FontWeight.w400,
+                    child: IntrinsicHeight(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // SizedBox(height: height * 0.09),
+                          Container(
+                            child: Image.asset(
+                              "assets/Onboarding_logo_4.png",
+                              height: height * 0.22,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
+                          SizedBox(height: 15),
 
-                  SizedBox(height: 25),
+                          Container(
+                            child: Column(
+                              children: [
+                                Text(
+                                  "Login",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Color(0xFFFFFFFF),
+                                    fontSize: height * 0.032,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: "Poppins",
+                                  ),
+                                ),
+                                SizedBox(height: 10),
 
-                  getLabel("CR No."),
-                  SizedBox(height: 10),
-                  LoginInputField(
-                    controller: crnoController,
-                    hintText: "Enter the CR No.",
-                    icon: Icons.person_outline,
-                    isPassword: false,
-                  ),
-                  SizedBox(height: 10),
-
-                  getLabel("Password"),
-                  SizedBox(height: 10),
-                  LoginInputField(
-                    controller: passwordController,
-                    hintText: "Password",
-                    icon: Icons.vpn_key_outlined,
-                    isPassword: true,
-                  ),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (BuildContext context) {
-                                // return ForgotPassword();
-                                return CrNo();
-                              },
+                                Text(
+                                  "Hospital Information System",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Color(0xFFFFFFFF),
+                                    fontSize: height * 0.022,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                  ),
+                                  child: Text(
+                                    "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: Color(0xB2FFFFFF),
+                                      fontSize: height * 0.016,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          );
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 10),
-                          decoration: BoxDecoration(color: Colors.transparent),
-                          child: getLabel(
-                            'Forgot Password?New User',
-                            removePadding: true,
                           ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 24),
 
-                  AppSaveButton(
-                    text: 'Login',
-                    onPressed: () {
-                      _login(context);
-                    },
-                  ),
-                  const SizedBox(height: 30),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppSaveButton(
-                          size: 14,
-                          text: 'Online Registration',
-                          onPressed: () {
-                            // Navigator.push(context, MaterialPageRoute(builder: (context) {
-                            //    return OnlineRegistration();
-                            // }));
+                          SizedBox(height: 25),
 
-                            DummyData.registration = 0;
-                            showPatientRegistrationDialog(context);
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: AppSaveButton(
-                          size: 14,
-                          text: 'OPD Schedule',
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) {
-                                  return OpdSchedule();
+                          getLabel("CR No."),
+                          SizedBox(height: 10),
+                          LoginInputField(
+                            controller: crnoController,
+                            hintText: "Enter the CR No.",
+                            icon: Icons.person_outline,
+                            isPassword: false,
+                          ),
+                          SizedBox(height: 10),
+
+                          getLabel("Password"),
+                          SizedBox(height: 10),
+                          LoginInputField(
+                            controller: passwordController,
+                            hintText: "Password",
+                            icon: Icons.vpn_key_outlined,
+                            isPassword: true,
+                          ),
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (BuildContext context) {
+                                        // return ForgotPassword();
+                                        return CrNo();
+                                      },
+                                    ),
+                                  );
                                 },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.transparent,
+                                  ),
+                                  child: getLabel(
+                                    'Forgot Password?New User',
+                                    removePadding: true,
+                                  ),
+                                ),
                               ),
-                            );
-                          },
-                        ),
+                            ],
+                          ),
+                          SizedBox(height: 24),
+
+                          AppSaveButton(
+                            text: 'Login',
+                            onPressed: () {
+                              _login(context);
+                            },
+                          ),
+                          const SizedBox(height: 30),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: AppSaveButton(
+                                  size: 14,
+                                  text: 'Online Registration',
+                                  onPressed: () {
+                                    // Navigator.push(context, MaterialPageRoute(builder: (context) {
+                                    //    return OnlineRegistration();
+                                    // }));
+
+                                    DummyData.registration = 0;
+                                    showPatientRegistrationDialog(context);
+                                  },
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: AppSaveButton(
+                                  size: 14,
+                                  text: 'OPD Schedule',
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) {
+                                          return OpdSchedule();
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ],

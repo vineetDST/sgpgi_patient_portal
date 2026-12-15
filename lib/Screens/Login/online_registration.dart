@@ -26,47 +26,43 @@ class OnlineRegistration extends StatefulWidget {
 }
 
 class _OnlineRegistrationState extends State<OnlineRegistration> {
-
   void _calculateAge(DateTime dob) {
-  final today = DateTime.now();
+    final today = DateTime.now();
 
-  int years = today.year - dob.year;
-  int months = today.month - dob.month;
-  int days = today.day - dob.day;
+    int years = today.year - dob.year;
+    int months = today.month - dob.month;
+    int days = today.day - dob.day;
 
-  if (days < 0) {
-    months--;
+    if (days < 0) {
+      months--;
 
-    final previousMonth = DateTime(
-      today.year,
-      today.month,
-      0,
-    );
+      final previousMonth = DateTime(today.year, today.month, 0);
 
-    days += previousMonth.day;
-  }
-
-  if (months < 0) {
-    years--;
-    months += 12;
-  }
-
-  setState(() {
-    if (years > 0) {
-      // Example: 24 years
-      _ageCtrl.text = years.toString();
-      _ageUnit = 'Years';
-    } else if (months > 0) {
-      // Example: 7 months
-      _ageCtrl.text = months.toString();
-      _ageUnit = 'Months';
-    } else {
-      // Example: 18 days
-      _ageCtrl.text = days.toString();
-      _ageUnit = 'Days';
+      days += previousMonth.day;
     }
-  });
-}
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    setState(() {
+      if (years > 0) {
+        // Example: 24 years
+        _ageCtrl.text = years.toString();
+        _ageUnit = 'Years';
+      } else if (months > 0) {
+        // Example: 7 months
+        _ageCtrl.text = months.toString();
+        _ageUnit = 'Months';
+      } else {
+        // Example: 18 days
+        _ageCtrl.text = days.toString();
+        _ageUnit = 'Days';
+      }
+    });
+  }
+
   // --- Global Declaration Checkbox ---
   bool _action_a = true;
   bool _action_b = true;
@@ -103,11 +99,11 @@ class _OnlineRegistrationState extends State<OnlineRegistration> {
   List<String> _availableCities = ['--Select--'];
 
   String? _correspondenceCountry = '--Select--';
-String? _correspondenceState = '--Select--';
-String? _correspondenceCity = '--Select--';
+  String? _correspondenceState = '--Select--';
+  String? _correspondenceCity = '--Select--';
 
-List<String> _correspondenceStates = ['--Select--'];
-List<String> _correspondenceCities = ['--Select--'];
+  List<String> _correspondenceStates = ['--Select--'];
+  List<String> _correspondenceCities = ['--Select--'];
 
   bool _sameAsPresentAddress = true; // Correspondence Checkbox
 
@@ -194,66 +190,66 @@ List<String> _correspondenceCities = ['--Select--'];
 
       // ================= BOTTOM SECTION =================
       bottomNavigationBar: SafeArea(
-  top: false,
-  left: false,
-  right: false,
-  maintainBottomViewPadding: true,
-  child:Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
-        decoration: const BoxDecoration(color: Colors.white),
-        child: Column(
-          mainAxisSize:
-              MainAxisSize.min, // Ye column ko shrink karke bottom me rakhega
-          children: [
-            GlobalCheckbox(
-              enabled: DummyData.registration == 0 ? true : false,
-
-              crossAxisAlignment: CrossAxisAlignment.center,
-              label:
-                  'I Hereby declare that all the above information is correct and complete',
-              value: _action_a,
-              onChanged: (bool newValue) {
-                setState(() {
-                  _action_a = newValue;
-                });
-              },
-            ),
-            const SizedBox(height: 8),
-            if (DummyData.registration == 0)
-              AppSaveButton(
+        top: false,
+        left: false,
+        right: false,
+        maintainBottomViewPadding: true,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+          decoration: const BoxDecoration(color: Colors.white),
+          child: Column(
+            mainAxisSize:
+                MainAxisSize.min, // Ye column ko shrink karke bottom me rakhega
+            children: [
+              GlobalCheckbox(
                 enabled: DummyData.registration == 0 ? true : false,
-                text: 'Register',
-                onPressed: () {
-                  // Ye button dabte hi pehle validation check hoga.
-                  // Agar error hua, toh wahi ruk jayega aur alert dega.
-                  // Agar pass hua, toh aage bhej dega.
-                  if (DummyData.registration == 0) _validateAndSubmit();
-                },
-              ),
-            const SizedBox(height: 12),
 
-            if (DummyData.registration == 1)
-              AppSaveButton(
-                text: 'Print',
-                onPressed: () {
-                  // Ye button dabte hi pehle validation check hoga.
-                  // Agar error hua, toh wahi ruk jayega aur alert dega.
-                  // Agar pass hua, toh aage bhej dega.
-                  // _validateAndSubmit();
-                  if (DummyData.registration == 1) {
-                    scaffoldMessenger(
-                      context,
-                      title: 'Print',
-                      message: 'Print succesfully',
-                      type: NotificationType.success,
-                    );
-                  }
+                crossAxisAlignment: CrossAxisAlignment.center,
+                label:
+                    'I Hereby declare that all the above information is correct and complete',
+                value: _action_a,
+                onChanged: (bool newValue) {
+                  setState(() {
+                    _action_a = newValue;
+                  });
                 },
               ),
-            const SizedBox(height: 20),
-          ],
+              const SizedBox(height: 8),
+              if (DummyData.registration == 0)
+                AppSaveButton(
+                  enabled: DummyData.registration == 0 ? true : false,
+                  text: 'Register',
+                  onPressed: () {
+                    // Ye button dabte hi pehle validation check hoga.
+                    // Agar error hua, toh wahi ruk jayega aur alert dega.
+                    // Agar pass hua, toh aage bhej dega.
+                    if (DummyData.registration == 0) _validateAndSubmit();
+                  },
+                ),
+              const SizedBox(height: 12),
+
+              if (DummyData.registration == 1)
+                AppSaveButton(
+                  text: 'Print',
+                  onPressed: () {
+                    // Ye button dabte hi pehle validation check hoga.
+                    // Agar error hua, toh wahi ruk jayega aur alert dega.
+                    // Agar pass hua, toh aage bhej dega.
+                    // _validateAndSubmit();
+                    if (DummyData.registration == 1) {
+                      scaffoldMessenger(
+                        context,
+                        title: 'Print',
+                        message: 'Print succesfully',
+                        type: NotificationType.success,
+                      );
+                    }
+                  },
+                ),
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -361,22 +357,21 @@ List<String> _correspondenceCities = ['--Select--'];
           controller: dobController,
           onTap: () async {
             // final today = DateTime.now();
-  DateTime? pickedDate = await CustomCalendarDialog.show(
-    context,
-    initialDate: dobDate ?? DateTime.now(),
-    // lastDate: DateTime.now(),
-  );
+            DateTime? pickedDate = await CustomCalendarDialog.show(
+              context,
+              initialDate: dobDate ?? DateTime.now(),
+              // lastDate: DateTime.now(),
+            );
 
-  if (pickedDate != null) {
-    dobDate = pickedDate;
-    dobController.text = formatDate(pickedDate);
+            if (pickedDate != null) {
+              dobDate = pickedDate;
+              dobController.text = formatDate(pickedDate);
 
-    _calculateAge(pickedDate);
-  }
-},
+              _calculateAge(pickedDate);
+            }
+          },
         ),
         const SizedBox(height: 16),
-
 
         SharedComponents.buildFormLabel('Age', isRequired: true),
         const SizedBox(height: 8),
@@ -396,7 +391,7 @@ List<String> _correspondenceCities = ['--Select--'];
             Expanded(
               child: ExpandedDropdown(
                 // enabled: DummyData.registration == 0 ? true : false,
-                enabled: false,
+                // enabled: false,
                 value: _ageUnit,
                 items: DummyData.ageUnits,
                 onChanged: (v) => setState(() => _ageUnit = v),
@@ -405,7 +400,7 @@ List<String> _correspondenceCities = ['--Select--'];
           ],
         ),
         const SizedBox(height: 16),
-        
+
         SharedComponents.buildFormLabel('Marital Status'),
         const SizedBox(height: 8),
         FunctionalDropdown(
@@ -708,135 +703,137 @@ List<String> _correspondenceCities = ['--Select--'];
         Row(
           children: [
             GlobalCheckbox(
-               enabled: DummyData.registration == 0,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      label: 'Same as Present address',
-      value: _sameAsPresentAddress,
-      onChanged: (bool newValue) {
-        setState(() {
-          _sameAsPresentAddress = newValue;
-        });
-      },
+              enabled: DummyData.registration == 0,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              label: 'Same as Present address',
+              value: _sameAsPresentAddress,
+              onChanged: (bool newValue) {
+                setState(() {
+                  _sameAsPresentAddress = newValue;
+                });
+              },
             ),
           ],
         ),
         const SizedBox(height: 16),
         if (!_sameAsPresentAddress) ...[
-  SharedComponents.buildFormLabel('House No'),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('House No'),
+          const SizedBox(height: 8),
 
-  SharedComponents.buildTextField(
-    readOnly: DummyData.registration == 0 ? false : true,
-    hintText: 'Enter the House No',
-  ),
+          SharedComponents.buildTextField(
+            readOnly: DummyData.registration == 0 ? false : true,
+            hintText: 'Enter the House No',
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('Street'),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('Street'),
+          const SizedBox(height: 8),
 
-  SharedComponents.buildTextField(
-    readOnly: DummyData.registration == 0 ? false : true,
-    hintText: 'Enter the Street',
-  ),
+          SharedComponents.buildTextField(
+            readOnly: DummyData.registration == 0 ? false : true,
+            hintText: 'Enter the Street',
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('Locality', isRequired: true),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('Locality', isRequired: true),
+          const SizedBox(height: 8),
 
-  SharedComponents.buildTextField(
-    readOnly: DummyData.registration == 0 ? false : true,
-    hintText: 'Enter the Locality',
-  ),
+          SharedComponents.buildTextField(
+            readOnly: DummyData.registration == 0 ? false : true,
+            hintText: 'Enter the Locality',
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('Country', isRequired: true),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('Country', isRequired: true),
+          const SizedBox(height: 8),
 
-  FunctionalDropdown(
-    enabled: DummyData.registration == 0 ? true : false,
-    value: _correspondenceCountry,
-    hint: '--Select--',
-    items: DummyData.countries1,
-    onChanged: (val) {
-      setState(() {
-        _correspondenceCountry = val;
-        _correspondenceState = '--Select--';
-        _correspondenceCity = '--Select--';
-      });
-    },
-  ),
+          FunctionalDropdown(
+            enabled: DummyData.registration == 0 ? true : false,
+            value: _correspondenceCountry,
+            hint: '--Select--',
+            items: DummyData.countries1,
+            onChanged: (val) {
+              setState(() {
+                _correspondenceCountry = val;
+                _correspondenceState = '--Select--';
+                _correspondenceCity = '--Select--';
+              });
+            },
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('State', isRequired: true),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('State', isRequired: true),
+          const SizedBox(height: 8),
 
-  FunctionalDropdown(
-    enabled: DummyData.registration == 0 ? true : false,
-    value: _correspondenceState,
-    hint: '--Select--',
-    items: _correspondenceStates,
-    onChanged: (val) {
-      setState(() {
-        _correspondenceState = val;
-      });
-    },
-  ),
+          FunctionalDropdown(
+            enabled: DummyData.registration == 0 ? true : false,
+            value: _correspondenceState,
+            hint: '--Select--',
+            items: _correspondenceStates,
+            onChanged: (val) {
+              setState(() {
+                _correspondenceState = val;
+              });
+            },
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('City'),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('City'),
+          const SizedBox(height: 8),
 
-  FunctionalDropdown(
-    enabled: DummyData.registration == 0 ? true : false,
-    value: _correspondenceCity,
-    hint: '--Select--',
-    items: _correspondenceCities,
-    onChanged: (val) {
-      setState(() {
-        _correspondenceCity = val;
-      });
-    },
-  ),
+          FunctionalDropdown(
+            enabled: DummyData.registration == 0 ? true : false,
+            value: _correspondenceCity,
+            hint: '--Select--',
+            items: _correspondenceCities,
+            onChanged: (val) {
+              setState(() {
+                _correspondenceCity = val;
+              });
+            },
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('Pin'),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('Pin'),
+          const SizedBox(height: 8),
 
-  SharedComponents.buildTextField(
-    readOnly: DummyData.registration == 0 ? false : true,
-    hintText: 'Enter the Pin',
-    keyboardType: TextInputType.number,
-  ),
+          SharedComponents.buildTextField(
+            readOnly: DummyData.registration == 0 ? false : true,
+            hintText: 'Enter the Pin',
+            keyboardType: TextInputType.number,
+          ),
 
-  const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-  SharedComponents.buildFormLabel('Phone'),
-  const SizedBox(height: 8),
+          SharedComponents.buildFormLabel('Phone'),
+          const SizedBox(height: 8),
 
-  SharedComponents.buildTextField(
-    readOnly: DummyData.registration == 0 ? false : true,
-    hintText: 'Enter the Phone',
-    keyboardType: TextInputType.phone,
-  ),
-  const SizedBox(height: 16),
+          SharedComponents.buildTextField(
+            readOnly: DummyData.registration == 0 ? false : true,
+            hintText: 'Enter the Phone',
+            keyboardType: TextInputType.phone,
+          ),
+          const SizedBox(height: 16),
 
-  // --- Nearest Rly. Stn. ---
-        SharedComponents.buildFormLabel('Nearest Rly. Stn.', isRequired: true),
-        const SizedBox(height: 8),
-        SharedComponents.buildTextField(
-          readOnly: DummyData.registration == 0 ? false : true,
-          // controller: _rlyStnCtrl,
-          hintText: 'Enter the Nearest Rly. Stn',
-        ),
-        const SizedBox(height: 24),
-
-],
+          // --- Nearest Rly. Stn. ---
+          SharedComponents.buildFormLabel(
+            'Nearest Rly. Stn.',
+            isRequired: true,
+          ),
+          const SizedBox(height: 8),
+          SharedComponents.buildTextField(
+            readOnly: DummyData.registration == 0 ? false : true,
+            // controller: _rlyStnCtrl,
+            hintText: 'Enter the Nearest Rly. Stn',
+          ),
+          const SizedBox(height: 24),
+        ],
       ],
     );
   }

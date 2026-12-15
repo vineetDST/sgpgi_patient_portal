@@ -113,7 +113,7 @@ class _ScrollableDataTableState extends State<ScrollableDataTable> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         color: isHeader
                                             ? Colors.white
                                             : Colors.black87,

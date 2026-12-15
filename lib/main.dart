@@ -53,19 +53,68 @@ class MyApp extends StatelessWidget {
       title: 'QC Hospital',
       debugShowCheckedModeBanner: false,
       builder: (context, child) {
-        final mediaQuery = MediaQuery.of(context);
+        final media = MediaQuery.of(context);
 
-        return MediaQuery(
-          // data: mediaQuery.copyWith(textScaler: const TextScaler.linear(1.06)),\
-          data: mediaQuery.copyWith(
-            textScaler: mediaQuery.textScaler.clamp(
-              minScaleFactor: 0.95,
-              maxScaleFactor: 1.0,
+        // Your original working Android Small display DPR.
+        const double referenceDpr = 2.8125;
+
+        // Calculate normalization factor.
+        final double scale = referenceDpr / media.devicePixelRatio;
+
+        // Reconstruct the original logical layout dimensions.
+        final Size referenceSize = Size(
+          media.size.width / scale,
+          media.size.height / scale,
+        );
+
+        // Convert system insets into reference logical dimensions.
+        EdgeInsets normalizeInsets(EdgeInsets value) {
+          return EdgeInsets.fromLTRB(
+            value.left / scale,
+            value.top / scale,
+            value.right / scale,
+            value.bottom / scale,
+          );
+        }
+
+        // Restrict system font scaling.
+        final boundedScaler = TextScaler.linear(
+          media.textScaler.scale(1.0).clamp(0.95, 1.0),
+        );
+
+        // Provide normalized screen metrics to the application.
+        final normalizedMedia = media.copyWith(
+          size: referenceSize,
+          devicePixelRatio: referenceDpr,
+          textScaler: boundedScaler,
+          padding: normalizeInsets(media.padding),
+          viewPadding: normalizeInsets(media.viewPadding),
+          viewInsets: normalizeInsets(media.viewInsets),
+          systemGestureInsets: normalizeInsets(media.systemGestureInsets),
+        );
+
+        debugPrint('========== NORMALIZATION ==========');
+        debugPrint('Original size: ${media.size}');
+        debugPrint('Original DPR: ${media.devicePixelRatio}');
+        debugPrint('Normalization factor: $scale');
+        debugPrint('Normalized size: $referenceSize');
+        debugPrint('Normalized DPR: $referenceDpr');
+        debugPrint('===================================');
+
+        return FittedBox(
+          fit: BoxFit.fill,
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: referenceSize.width,
+            height: referenceSize.height,
+            child: MediaQuery(
+              data: normalizedMedia,
+              child: child ?? const SizedBox.shrink(),
             ),
           ),
-          child: child!,
         );
       },
+
       theme: ThemeData(
         pageTransitionsTheme: PageTransitionsTheme(
           builders: {

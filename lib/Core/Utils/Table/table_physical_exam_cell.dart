@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:qc_hospital/Screens/OP/clinical_histories/shared_clinical_components.dart';
 
 class TablePhysicalExamCell extends StatelessWidget {
   final List<String> options;
@@ -70,42 +71,55 @@ class TablePhysicalExamCell extends StatelessWidget {
             thickness: 1,
             color: Color(0xFFE0E0E0),
           ),
-
           Container(
             width: 165,
             height: 42,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.grey.shade300),
+              // border: Border.all(color: Colors.grey.shade300),
             ),
-            child: TextField(
-              readOnly: true,
+            child: SharedComponents.buildTextField(
               controller: controller,
-              style: const TextStyle(fontSize: 13, color: Colors.grey),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
-                ),
-                filled: true,
-                fillColor: const Color(0xFFF8F9FA),
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 16,
-                ),
-                // border: InputBorder.none,
-                isDense: true,
-              ),
+              readOnly: true,
+              // isDense: true,
             ),
           ),
+
+          // Container(
+          //   width: 165,
+          //   height: 42,
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(6),
+          //     border: Border.all(color: Colors.grey.shade300),
+          //   ),
+          //   child: TextField(
+          //     readOnly: true,
+          //     controller: controller,
+          //     style: const TextStyle(fontSize: 13, color: Colors.grey),
+          //     decoration: InputDecoration(
+          //       border: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(8),
+          //         borderSide: BorderSide.none,
+          //       ),
+          //       enabledBorder: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(8),
+          //         borderSide: BorderSide.none,
+          //       ),
+          //       focusedBorder: OutlineInputBorder(
+          //         borderRadius: BorderRadius.circular(8),
+          //         borderSide: BorderSide.none,
+          //       ),
+          //       filled: true,
+          //       fillColor: const Color(0xFFF8F9FA),
+          //       contentPadding: EdgeInsets.symmetric(
+          //         horizontal: 12,
+          //         vertical: 16,
+          //       ),
+          //       // border: InputBorder.none,
+          //       isDense: true,
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

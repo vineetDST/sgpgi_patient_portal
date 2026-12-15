@@ -14,7 +14,7 @@ class DetailRow extends StatelessWidget {
   final bool showSort;
   final bool isLast;
 
-  final double? width ;
+  final double? width;
 
   final bool removePadding;
 
@@ -41,28 +41,24 @@ class DetailRow extends StatelessWidget {
     } else {
       value = Text(
         text ?? "",
-        style: textStyle ??
-            const TextStyle(
-              color: Colors.black87,
-              fontSize: 14,
-            ),
+        style:
+            textStyle ?? const TextStyle(color: Colors.black87, fontSize: 14),
       );
     }
 
     // 🔥 Click support
     if (onTap != null) {
-      value = GestureDetector(
-        onTap: onTap,
-        child: value,
-      );
+      value = GestureDetector(onTap: onTap, child: value);
     }
 
     return Container(
+      height: 64, // Same as Physical Examination rowHeight
+
       decoration: BoxDecoration(
         border: Border(
           bottom: isLast
               ? BorderSide.none
-              : BorderSide(color: Colors.grey.shade300,width: 2),
+              : BorderSide(color: Colors.grey.shade300, width: 2),
         ),
       ),
       child: IntrinsicHeight(
@@ -73,17 +69,17 @@ class DetailRow extends StatelessWidget {
             Container(
               width: width,
 
-              padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: const Color(0xFFF0F8F8),
                 border: Border(
-                  right: BorderSide(color: Colors.grey.shade300,width: 2),
+                  right: BorderSide(color: Colors.grey.shade300, width: 2),
                 ),
               ),
               child: Row(
                 children: [
-                  Expanded(   // 🔥 FIX
+                  Expanded(
+                    // 🔥 FIX
                     child: Text(
                       label,
                       overflow: TextOverflow.ellipsis, // 🔥 important
@@ -108,10 +104,7 @@ class DetailRow extends StatelessWidget {
               child: Container(
                 padding: removePadding
                     ? EdgeInsets.zero
-                    : const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 18,
-                ),
+                    : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 alignment: Alignment.centerLeft,
                 child: value,
               ),

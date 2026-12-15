@@ -146,6 +146,13 @@ class InnnerDropdown extends StatefulWidget {
 class _InnnerDropdownState extends State<InnnerDropdown> {
   final LayerLink _layerLink = LayerLink();
   final GlobalKey _dropdownKey = GlobalKey();
+  ScrollPosition? _parentScrollPosition;
+
+  void _handleParentScroll() {
+    if (_isOpen) {
+      _removeOverlay();
+    }
+  }
 
   OverlayEntry? _overlayEntry;
 
@@ -317,6 +324,194 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
   //   overlay.insert(_overlayEntry!);
   // }
 
+  // void _showCustomMenu() {
+  //   if (!widget.enabled) return;
+
+  //   // Close previously opened dropdown.
+  //   if (_currentlyOpen != null && _currentlyOpen != this) {
+  //     _currentlyOpen!._removeOverlay();
+  //   }
+
+  //   if (_isOpen) {
+  //     _removeOverlay();
+  //     return;
+  //   }
+
+  //   _currentlyOpen = this;
+
+  //   final RenderBox button =
+  //       _dropdownKey.currentContext!.findRenderObject() as RenderBox;
+
+  //   final double width = button.size.width;
+
+  //   // Get the nearest overlay.
+  //   final overlay = Overlay.of(context);
+
+  //   final RenderBox overlayBox =
+  //       overlay.context.findRenderObject() as RenderBox;
+
+  //   // Get dropdown position relative to the overlay.
+  //   final Offset buttonPosition = button.localToGlobal(
+  //     Offset.zero,
+  //     ancestor: overlayBox,
+  //   );
+
+  //   final double buttonTop = buttonPosition.dy;
+  //   final double buttonBottom = buttonTop + button.size.height;
+
+  //   // Calculate available space above and below.
+  //   final double availableBelow = overlayBox.size.height - buttonBottom;
+  //   final double availableAbove = buttonTop;
+
+  //   // Calculate required dropdown height.
+  //   final bool showSearch = widget.items.length > 5;
+
+  //   final double searchHeight = showSearch ? 65 : 0;
+
+  //   final double desiredHeight = (_itemHeight * 5) + searchHeight;
+
+  //   // Open above if the dropdown cannot fit below
+  //   // and there is more usable space above.
+  //   final bool showAbove =
+  //       availableBelow < desiredHeight && availableAbove > availableBelow;
+
+  //   final double availableSpace = showAbove ? availableAbove : availableBelow;
+
+  //   final double menuMaxHeight = (availableSpace - 4).clamp(0.0, desiredHeight);
+
+  //   _overlayEntry = OverlayEntry(
+  //     builder: (context) {
+  //       return Positioned.fill(
+  //         child: ClipRect(
+  //           child: Stack(
+  //             clipBehavior: Clip.hardEdge,
+  //             children: [
+  //               CompositedTransformFollower(
+  //                 link: _layerLink,
+  //                 showWhenUnlinked: false,
+  //                 targetAnchor: showAbove
+  //                     ? Alignment.topLeft
+  //                     : Alignment.bottomLeft,
+  //                 followerAnchor: showAbove
+  //                     ? Alignment.bottomLeft
+  //                     : Alignment.topLeft,
+  //                 child: Material(
+  //                   color: Colors.transparent,
+  //                   child: Container(
+  //                     width: width,
+  //                     margin: EdgeInsets.only(
+  //                       top: showAbove ? 0 : 2,
+  //                       bottom: showAbove ? 2 : 0,
+  //                     ),
+  //                     decoration: BoxDecoration(
+  //                       color: Colors.white,
+  //                       borderRadius: BorderRadius.circular(6),
+  //                       border: Border.all(
+  //                         color: Colors.grey.shade300,
+  //                         width: 1.5,
+  //                       ),
+  //                     ),
+  //                     child: ConstrainedBox(
+  //                       constraints: BoxConstraints(maxHeight: menuMaxHeight),
+  //                       child: Column(
+  //                         mainAxisSize: MainAxisSize.min,
+  //                         children: [
+  //                           if (showSearch)
+  //                             Padding(
+  //                               padding: const EdgeInsets.all(8),
+  //                               child: GestureDetector(
+  //                                 onTap: _openSearchScreen,
+  //                                 child: AbsorbPointer(
+  //                                   child: TextField(
+  //                                     readOnly: true,
+  //                                     decoration: InputDecoration(
+  //                                       hintText: 'Search...',
+  //                                       hintStyle: TextStyle(
+  //                                         fontSize: _fontSize,
+  //                                         color: Colors.grey,
+  //                                       ),
+  //                                       prefixIcon: const Icon(
+  //                                         Icons.search,
+  //                                         size: 18,
+  //                                         color: Colors.grey,
+  //                                       ),
+  //                                       contentPadding:
+  //                                           const EdgeInsets.symmetric(
+  //                                             horizontal: 8,
+  //                                             vertical: 8,
+  //                                           ),
+  //                                       enabledBorder: OutlineInputBorder(
+  //                                         borderRadius: BorderRadius.circular(
+  //                                           6,
+  //                                         ),
+  //                                         borderSide: const BorderSide(
+  //                                           color: Color.fromARGB(
+  //                                             255,
+  //                                             225,
+  //                                             225,
+  //                                             225,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                       border: OutlineInputBorder(
+  //                                         borderRadius: BorderRadius.circular(
+  //                                           6,
+  //                                         ),
+  //                                       ),
+  //                                       isDense: true,
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           Flexible(
+  //                             child: ListView.builder(
+  //                               shrinkWrap: true,
+  //                               padding: const EdgeInsets.only(bottom: 6),
+  //                               physics: const ClampingScrollPhysics(),
+  //                               itemCount: widget.items.length,
+  //                               itemBuilder: (context, index) {
+  //                                 final item = widget.items[index];
+
+  //                                 return InkWell(
+  //                                   onTap: () {
+  //                                     widget.onChanged(item);
+  //                                     _removeOverlay();
+  //                                   },
+  //                                   child: Container(
+  //                                     width: double.infinity,
+  //                                     padding: EdgeInsets.symmetric(
+  //                                       horizontal: 12,
+  //                                       vertical: widget.size! + 5,
+  //                                     ),
+  //                                     child: Text(
+  //                                       item,
+  //                                       style: TextStyle(
+  //                                         color: Colors.black87,
+  //                                         fontSize: _fontSize,
+  //                                       ),
+  //                                     ),
+  //                                   ),
+  //                                 );
+  //                               },
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+
+  //   overlay.insert(_overlayEntry!);
+  // }
+
   void _showCustomMenu() {
     if (!widget.enabled) return;
 
@@ -330,20 +525,33 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
       return;
     }
 
-    _currentlyOpen = this;
+    final RenderBox? button =
+        _dropdownKey.currentContext?.findRenderObject() as RenderBox?;
 
-    final RenderBox button =
-        _dropdownKey.currentContext!.findRenderObject() as RenderBox;
+    if (button == null || !button.attached) return;
 
-    final double width = button.size.width;
-
-    // Get the nearest overlay.
     final overlay = Overlay.of(context);
 
     final RenderBox overlayBox =
         overlay.context.findRenderObject() as RenderBox;
 
-    // Get dropdown position relative to the overlay.
+    final double width = button.size.width;
+
+    // ------------------------------------------------
+    // FIND THE NEAREST VERTICAL SCROLLABLE VIEWPORT
+    // ------------------------------------------------
+
+    final RenderObject? viewportObject = context
+        .findAncestorRenderObjectOfType<RenderViewport>();
+
+    final RenderBox? viewportBox = viewportObject is RenderBox
+        ? viewportObject
+        : null;
+
+    // ------------------------------------------------
+    // CALCULATE VISIBLE BOUNDARIES
+    // ------------------------------------------------
+
     final Offset buttonPosition = button.localToGlobal(
       Offset.zero,
       ancestor: overlayBox,
@@ -352,19 +560,39 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
     final double buttonTop = buttonPosition.dy;
     final double buttonBottom = buttonTop + button.size.height;
 
-    // Calculate available space above and below.
-    final double availableBelow = overlayBox.size.height - buttonBottom;
-    final double availableAbove = buttonTop;
+    Rect visibleRect = Offset.zero & overlayBox.size;
 
-    // Calculate required dropdown height.
+    if (viewportBox != null) {
+      final Offset viewportPosition = viewportBox.localToGlobal(
+        Offset.zero,
+        ancestor: overlayBox,
+      );
+
+      final Rect viewportRect = viewportPosition & viewportBox.size;
+
+      visibleRect = visibleRect.intersect(viewportRect);
+    }
+
+    // Don't show dropdown if its trigger is outside the visible viewport.
+    if (!visibleRect.contains(
+      Offset(buttonPosition.dx, buttonTop + button.size.height / 2),
+    )) {
+      return;
+    }
+
+    // ------------------------------------------------
+    // AVAILABLE SPACE
+    // ------------------------------------------------
+
     final bool showSearch = widget.items.length > 5;
 
     final double searchHeight = showSearch ? 65 : 0;
 
     final double desiredHeight = (_itemHeight * 5) + searchHeight;
 
-    // Open above if the dropdown cannot fit below
-    // and there is more usable space above.
+    final double availableBelow = visibleRect.bottom - buttonBottom;
+    final double availableAbove = buttonTop - visibleRect.top;
+
     final bool showAbove =
         availableBelow < desiredHeight && availableAbove > availableBelow;
 
@@ -372,13 +600,37 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
 
     final double menuMaxHeight = (availableSpace - 4).clamp(0.0, desiredHeight);
 
+    if (menuMaxHeight <= 0) return;
+
+    // ------------------------------------------------
+    // CLOSE MENU WHEN PARENT SCROLLS
+    // ------------------------------------------------
+
+    _parentScrollPosition = Scrollable.maybeOf(context)?.position;
+
+    _parentScrollPosition?.addListener(_handleParentScroll);
+
+    _currentlyOpen = this;
+
+    // ------------------------------------------------
+    // CREATE OVERLAY
+    // ------------------------------------------------
+
     _overlayEntry = OverlayEntry(
       builder: (context) {
-        return Positioned.fill(
+        return Positioned.fromRect(
+          rect: visibleRect,
           child: ClipRect(
             child: Stack(
               clipBehavior: Clip.hardEdge,
               children: [
+                Positioned.fill(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: _removeOverlay,
+                    child: const SizedBox.expand(),
+                  ),
+                ),
                 CompositedTransformFollower(
                   link: _layerLink,
                   showWhenUnlinked: false,
@@ -457,6 +709,7 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
                                   ),
                                 ),
                               ),
+
                             Flexible(
                               child: ListView.builder(
                                 shrinkWrap: true,
@@ -524,11 +777,27 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
     }
   }
 
+  // void _removeOverlay() {
+  //   _overlayEntry?.remove();
+  //   _overlayEntry?.dispose();
+  //   _overlayEntry = null;
+
+  //   if (_currentlyOpen == this) {
+  //     _currentlyOpen = null;
+  //   }
+  // }
+
   void _removeOverlay() {
+    // Remove parent scroll listener.
+    _parentScrollPosition?.removeListener(_handleParentScroll);
+    _parentScrollPosition = null;
+
+    // Remove dropdown overlay.
     _overlayEntry?.remove();
     _overlayEntry?.dispose();
     _overlayEntry = null;
 
+    // Reset shared dropdown manager.
     if (_currentlyOpen == this) {
       _currentlyOpen = null;
     }
@@ -556,7 +825,7 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
             border: Border.all(color: Colors.grey.shade300),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -571,7 +840,7 @@ class _InnnerDropdownState extends State<InnnerDropdown> {
                           ? Colors.grey.shade400
                           : Colors.black87,
                       fontSize: _fontSize,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w400,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),

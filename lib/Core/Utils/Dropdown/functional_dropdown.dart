@@ -417,8 +417,8 @@ class _FunctionalDropdownState extends State<FunctionalDropdown> {
             child: Container(
               padding: const EdgeInsets.only(
                 left: 16,
-                top: 10,
-                bottom: 10,
+                top: 12,
+                bottom: 12,
                 right: 12,
               ),
               decoration: BoxDecoration(
@@ -427,7 +427,7 @@ class _FunctionalDropdownState extends State<FunctionalDropdown> {
                   top: const Radius.circular(8),
                   bottom: Radius.circular(isExpanded ? 0 : 8),
                 ),
-                border: Border.all(color: Colors.grey.shade300, width: 1.5),
+                border: Border.all(color: Colors.grey.shade300, width: 1),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -443,7 +443,7 @@ class _FunctionalDropdownState extends State<FunctionalDropdown> {
                             ? Colors.grey.shade400
                             : Colors.black87,
                         fontSize: 14,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w400,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -464,7 +464,7 @@ class _FunctionalDropdownState extends State<FunctionalDropdown> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.grey.shade300, width: 1.5),
+              border: Border.all(color: Colors.grey.shade300, width: 1),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

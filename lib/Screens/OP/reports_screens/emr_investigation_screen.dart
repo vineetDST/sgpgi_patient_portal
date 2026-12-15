@@ -259,9 +259,7 @@ class _EmrInvestigationScreenState extends State<EmrInvestigationScreen> {
                 context,
               ).copyWith(dividerColor: Colors.transparent),
               child: ExpansionTile(
-                initiallyExpanded:
-                    cat ==
-                    "ATC 24 Hr Clinical Chemistry", // First one expanded as per mockup
+                initiallyExpanded: false, // First one expanded as per mockup
                 title: Text(
                   cat,
                   style: const TextStyle(
